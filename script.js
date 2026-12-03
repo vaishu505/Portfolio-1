@@ -1,157 +1,157 @@
-/* =====================================================
-   MOBILE NAVIGATION
-===================================================== */
+// /* =====================================================
+//    MOBILE NAVIGATION
+// ===================================================== */
 
-const menuToggle = document.getElementById("menuToggle");
-const navMenu = document.getElementById("navMenu");
+// const menuToggle = document.getElementById("menuToggle");
+// const navMenu = document.getElementById("navMenu");
 
-if (menuToggle && navMenu) {
+// if (menuToggle && navMenu) {
 
-    menuToggle.addEventListener("click", function () {
+//     menuToggle.addEventListener("click", function () {
 
-        navMenu.classList.toggle("active");
+//         navMenu.classList.toggle("active");
 
-        const isOpen = navMenu.classList.contains("active");
+//         const isOpen = navMenu.classList.contains("active");
 
-        menuToggle.setAttribute(
-            "aria-expanded",
-            isOpen ? "true" : "false"
-        );
+//         menuToggle.setAttribute(
+//             "aria-expanded",
+//             isOpen ? "true" : "false"
+//         );
 
-        menuToggle.textContent = isOpen ? "✕" : "☰";
+//         menuToggle.textContent = isOpen ? "✕" : "☰";
 
-    });
+//     });
 
-}
+// }
 
 
-/* =====================================================
-   CLOSE MOBILE MENU AFTER CLICKING A LINK
-===================================================== */
+// /* =====================================================
+//    CLOSE MOBILE MENU AFTER CLICKING A LINK
+// ===================================================== */
 
-const navLinks = document.querySelectorAll(".nav-link");
+// const navLinks = document.querySelectorAll(".nav-link");
 
-navLinks.forEach(function (link) {
+// navLinks.forEach(function (link) {
 
-    link.addEventListener("click", function () {
+//     link.addEventListener("click", function () {
 
-        if (navMenu) {
-            navMenu.classList.remove("active");
-        }
+//         if (navMenu) {
+//             navMenu.classList.remove("active");
+//         }
 
-        if (menuToggle) {
-            menuToggle.setAttribute("aria-expanded", "false");
-            menuToggle.textContent = "☰";
-        }
+//         if (menuToggle) {
+//             menuToggle.setAttribute("aria-expanded", "false");
+//             menuToggle.textContent = "☰";
+//         }
 
-    });
+//     });
 
-});
+// });
 
 
-/* =====================================================
-   DARK / LIGHT MODE
-===================================================== */
+// /* =====================================================
+//    DARK / LIGHT MODE
+// ===================================================== */
 
-const themeToggle = document.getElementById("themeToggle");
+// const themeToggle = document.getElementById("themeToggle");
 
 
-// Load previously selected theme
-const savedTheme = localStorage.getItem("theme");
+// // Load previously selected theme
+// const savedTheme = localStorage.getItem("theme");
 
-if (savedTheme === "dark") {
+// if (savedTheme === "dark") {
 
-    document.body.classList.add("dark");
+//     document.body.classList.add("dark");
 
-    if (themeToggle) {
-        themeToggle.textContent = "☀";
-    }
+//     if (themeToggle) {
+//         themeToggle.textContent = "☀";
+//     }
 
-} else {
+// } else {
 
-    document.body.classList.remove("dark");
+//     document.body.classList.remove("dark");
 
-    if (themeToggle) {
-        themeToggle.textContent = "☾";
-    }
+//     if (themeToggle) {
+//         themeToggle.textContent = "☾";
+//     }
 
-}
+// }
 
 
-// Toggle theme
-if (themeToggle) {
+// // Toggle theme
+// if (themeToggle) {
 
-    themeToggle.addEventListener("click", function () {
+//     themeToggle.addEventListener("click", function () {
 
-        document.body.classList.toggle("dark");
+//         document.body.classList.toggle("dark");
 
-        const darkModeEnabled =
-            document.body.classList.contains("dark");
+//         const darkModeEnabled =
+//             document.body.classList.contains("dark");
 
 
-        if (darkModeEnabled) {
+//         if (darkModeEnabled) {
 
-            themeToggle.textContent = "☀";
+//             themeToggle.textContent = "☀";
 
-            localStorage.setItem("theme", "dark");
+//             localStorage.setItem("theme", "dark");
 
-        } else {
+//         } else {
 
-            themeToggle.textContent = "☾";
+//             themeToggle.textContent = "☾";
 
-            localStorage.setItem("theme", "light");
+//             localStorage.setItem("theme", "light");
 
-        }
+//         }
 
-    });
+//     });
 
-}
+// }
 
 
-/* =====================================================
-   UPDATE ACTIVE NAV LINK
-===================================================== */
+// /* =====================================================
+//    UPDATE ACTIVE NAV LINK
+// ===================================================== */
 
-const sections = document.querySelectorAll("section[id]");
+// const sections = document.querySelectorAll("section[id]");
 
-window.addEventListener("scroll", function () {
+// window.addEventListener("scroll", function () {
 
-    let currentSection = "";
+//     let currentSection = "";
 
-    sections.forEach(function (section) {
+//     sections.forEach(function (section) {
 
-        const sectionTop = section.offsetTop - 120;
+//         const sectionTop = section.offsetTop - 120;
 
-        if (window.scrollY >= sectionTop) {
-            currentSection = section.getAttribute("id");
-        }
+//         if (window.scrollY >= sectionTop) {
+//             currentSection = section.getAttribute("id");
+//         }
 
-    });
+//     });
 
 
-    navLinks.forEach(function (link) {
+//     navLinks.forEach(function (link) {
 
-        link.classList.remove("active");
+//         link.classList.remove("active");
 
-        const href = link.getAttribute("href");
+//         const href = link.getAttribute("href");
 
-        if (href === "#" + currentSection) {
-            link.classList.add("active");
-        }
+//         if (href === "#" + currentSection) {
+//             link.classList.add("active");
+//         }
 
-    });
+//     });
 
-});
+// });
 
 
-/* =====================================================
-   PREVENT EMPTY HASH LINKS FROM JUMPING
-===================================================== */
+// /* =====================================================
+//    PREVENT EMPTY HASH LINKS FROM JUMPING
+// ===================================================== */
 
-document.querySelectorAll('a[href="#"]').forEach(function (link) {
+// document.querySelectorAll('a[href="#"]').forEach(function (link) {
 
-    link.addEventListener("click", function (event) {
-        event.preventDefault();
-    });
+//     link.addEventListener("click", function (event) {
+//         event.preventDefault();
+//     });
 
-});
+// });
